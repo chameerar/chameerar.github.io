@@ -1,0 +1,21 @@
+---
+import { personal } from '../data/content';
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-[var(--color-border)] py-8">
+  <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <p class="text-sm text-[var(--color-text-muted)]">
+      &copy; {year} {personal.name}. Built with
+      <a href="https://astro.build" target="_blank" rel="noopener noreferrer" class="text-[var(--color-accent)] hover:underline">Astro</a>
+      &amp;
+      <a href="https://tailwindcss.com" target="_blank" rel="noopener noreferrer" class="text-[var(--color-accent)] hover:underline">Tailwind CSS</a>.
+    </p>
+    <a
+      href="#hero"
+      class="text-xs font-mono text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors"
+    >
+      back_to_top ↑
+    </a>
+  </div>
+</footer>

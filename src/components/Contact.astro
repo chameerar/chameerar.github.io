@@ -1,0 +1,77 @@
+---
+import SocialLinks from './SocialLinks.astro';
+import { personal } from '../data/content';
+
+const contactCards = [
+  {
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+    label: 'Location',
+    value: personal.location,
+  },
+  {
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`,
+    label: 'Email',
+    value: personal.email,
+    href: `mailto:${personal.email}`,
+  },
+];
+---
+
+<section id="contact" class="py-24">
+  <div class="max-w-6xl mx-auto px-6">
+    <!-- Section header -->
+    <div class="mb-16 fade-up">
+      <p class="font-mono text-xs tracking-[0.25em] uppercase text-[var(--color-accent)] mb-3">Let's connect</p>
+      <h2 class="text-3xl sm:text-4xl font-bold">Get in Touch</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 items-start">
+      <!-- Left: description + cards -->
+      <div class="fade-up flex flex-col gap-6">
+        <p class="text-[var(--color-text-muted)] leading-relaxed">
+          I'm always open to interesting conversations, collaborations, or new opportunities. Feel free to reach out — I'll get back to you as soon as possible.
+        </p>
+
+        <div class="flex flex-col gap-4">
+          {contactCards.map(({ icon, label, value, href }) => (
+            <div class="flex items-center gap-4 p-4 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl">
+              <div class="w-10 h-10 flex items-center justify-center rounded-lg bg-[var(--color-surface-2)] text-[var(--color-accent)] shrink-0">
+                <Fragment set:html={icon} />
+              </div>
+              <div>
+                <p class="text-xs font-mono text-[var(--color-text-muted)] uppercase tracking-wider mb-0.5">{label}</p>
+                {href ? (
+                  <a href={href} class="text-sm text-[var(--color-text)] hover:text-[var(--color-accent)] transition-colors">{value}</a>
+                ) : (
+                  <p class="text-sm text-[var(--color-text)]">{value}</p>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right: social + CTA -->
+      <div class="fade-up delay-200 flex flex-col gap-8">
+        <div>
+          <p class="text-sm text-[var(--color-text-muted)] mb-4">Find me on</p>
+          <SocialLinks />
+        </div>
+
+        <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl">
+          <h3 class="font-semibold mb-2">Ready to collaborate?</h3>
+          <p class="text-sm text-[var(--color-text-muted)] mb-4">
+            Whether it's a project idea, a job opportunity, or just saying hi — my inbox is open.
+          </p>
+          <a
+            href={`mailto:${personal.email}`}
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--color-accent)] text-[var(--color-bg)] font-semibold text-sm hover:bg-[var(--color-accent-dim)] transition-colors duration-200"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Send me an email
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

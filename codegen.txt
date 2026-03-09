@@ -1,0 +1,13 @@
+Worked on backend development for the TravelBox product, contributing to enterprise application development, maintenance, and quality improvements.
+
+- Built and maintained backend functionality using Java and Spring.
+
+- Used Maven for project build and dependency management.
+
+- Worked in a Kubernetes-based environment as part of product development and deployment workflows.
+
+- Wrote and improved unit tests with JUnit and Mockito, helping strengthen code quality and coverage.
+
+- Contributed to bug fixing, maintenance tasks, and continuous improvements to backend services.
+
+- Built a strong foundation in backend engineering, testing practices, and collaborative software development.

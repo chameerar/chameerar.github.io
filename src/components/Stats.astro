@@ -1,0 +1,54 @@
+---
+import { stats } from '../data/content';
+---
+
+<section id="stats" class="py-16 border-y border-[var(--color-border)]">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+      {stats.map(({ value, label, suffix }, i) => (
+        <div
+          class:list={['fade-up text-center', i === 1 ? 'delay-200' : i === 2 ? 'delay-300' : '']}
+        >
+          <div class="text-4xl sm:text-5xl font-bold font-mono text-[var(--color-accent)] mb-2">
+            <span class="counter" data-target={value}>{value}</span>{suffix}
+          </div>
+          <p class="text-sm text-[var(--color-text-muted)] uppercase tracking-widest">{label}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  function animateCounter(el: HTMLElement) {
+    const target = parseInt(el.dataset.target ?? '0', 10);
+    const duration = 1500;
+    const start = performance.now();
+
+    function step(now: number) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      // Ease out cubic
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(ease * target).toString();
+      if (progress < 1) requestAnimationFrame(step);
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const el = entry.target as HTMLElement;
+          animateCounter(el);
+          observer.unobserve(el);
+        }
+      });
+    },
+    { threshold: 0.5 }
+  );
+
+  document.querySelectorAll<HTMLElement>('.counter').forEach((el) => observer.observe(el));
+</script>
