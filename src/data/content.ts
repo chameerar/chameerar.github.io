@@ -61,6 +61,25 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    name: 'agent-x',
+    description: 'A command-line and web AI agent built from scratch in Go against a local LLM via Ollama — no framework, just a hand-written agent loop, tool calls, and OpenTelemetry tracing. A first-principles look at what an agent actually is.',
+    language: 'Go',
+    url: 'https://github.com/chameerar/agent-x',
+  },
+  {
+    name: 'konfuse',
+    description: 'A CLI that merges any kubeconfig into your existing ~/.kube/config in one command, renaming contexts and clusters on import and backing up the original. Built for juggling multiple clusters without losing your config.',
+    language: 'Go',
+    url: 'https://github.com/chameerar/konfuse',
+    stars: 2,
+  },
+  {
+    name: 'asb-amqp-pubsub',
+    description: 'A demo of a publisher-subscriber implementation over Azure Service Bus using AMQP and the go-amqp library. Shows how to avoid cloud lock-in by talking to Service Bus through the open AMQP protocol.',
+    language: 'Go',
+    url: 'https://github.com/chameerar/asb-amqp-pubsub',
+  },
+  {
     name: 'go-scheduler-trace-program',
     description: 'A multi-threaded Go program to observe and analyze Go\'s scheduler behavior using GODEBUG=schedtrace. Useful for understanding goroutine scheduling internals.',
     language: 'Go',
@@ -96,6 +115,18 @@ export interface Article {
 }
 
 export const articles: Article[] = [
+  {
+    title: 'Does Your System Deserve OpenChoreo?',
+    url: 'https://chameerar.medium.com/does-your-system-deserve-openchoreo-1862796f38ea',
+    date: 'Apr 27, 2026',
+    tags: ['OpenChoreo', 'Platform Engineering', 'Kubernetes'],
+  },
+  {
+    title: 'Merging Kubeconfig Files Without Losing Your Sanity',
+    url: 'https://chameerar.medium.com/merging-kubeconfig-files-without-losing-your-sanity-5fb9a30ec938',
+    date: 'Apr 4, 2026',
+    tags: ['Kubernetes', 'Go', 'CLI'],
+  },
   {
     title: "What's So Great About Green Tea?",
     url: 'https://chameerar.medium.com/whats-so-great-about-green-tea-c045af8ec388',
