@@ -16,30 +16,30 @@ npm run preview  # Preview the build locally
 
 ## Architecture
 
-- **`src/pages/index.astro`** — Single page that composes all sections
-- **`src/layouts/BaseLayout.astro`** — HTML shell, imports global CSS, mounts Nav + Footer
-- **`src/components/`** — One file per section: `Hero`, `About`, `Stats`, `Experience`, `Contact`, `Nav`, `Footer`, `TypedText`, `SocialLinks`
-- **`src/data/content.ts`** — **Single source of truth for all personal content.** Edit this file to update name, bio, experience, stats, social links, etc.
-- **`src/styles/global.css`** — Tailwind v4 CSS-first config via `@theme`. Custom CSS utilities (`fade-up`, `dot-grid`, `glass`, `chip`, `gradient-text`).
+- **`src/pages/index.astro`** — The only page. Composes the sections in order: `Hero` → `About` → `Work` → `Experience` → `Contact`. Adding/removing/reordering a section is done here.
+- **`src/layouts/BaseLayout.astro`** — HTML shell. Imports global CSS, mounts `Nav` + `Footer`, sets SEO/Open Graph meta from `personal`, and runs the inline pre-paint theme script (reads `localStorage.theme`, falls back to `prefers-color-scheme`) plus the global `IntersectionObserver` that drives `.fade-up` reveals.
+- **`src/components/`** — One `.astro` file per section/widget. `Nav` owns the theme toggle and active-section highlighting. `TypedText` powers the hero typing animation; `SocialLinks` is shared by Hero/Contact.
+- **`src/data/content.ts`** — **Single source of truth for all personal content.** Components import named exports from here; edit this file for content changes rather than touching markup.
+- **`src/styles/global.css`** — Tailwind v4 CSS-first config via `@theme`. Custom utilities (`fade-up`, `delay-*`, `dot-grid`, `glass`, `gradient-text`). Theme tokens are CSS variables; dark is the default and `html[data-theme="light"]` overrides them (several utilities have explicit light-theme variants here).
 - **`src/assets/chameera.jpg`** — Profile photo (Astro optimizes to WebP at build time)
-- **`public/`** — Static assets (favicon, apple-touch-icon)
+- **`public/`** — Static assets served as-is (favicon, apple-touch-icon)
 - **`.github/workflows/deploy.yml`** — CI/CD: builds on push to `main`, deploys to GitHub Pages via `actions/deploy-pages@v4`
 
 ## Content Updates
 
-Edit **`src/data/content.ts`** only:
-- `personal` — name, email, location, bio paragraphs
-- `typedRoles` — array of strings for the typing animation in the hero
-- `socialLinks` — GitHub / LinkedIn / Stack Overflow URLs and SVG icons
-- `stats` — counter values (years exp, certs, SO rep)
-- `experience` — timeline items (jobs, education, publications)
+Edit **`src/data/content.ts`** only. Named exports (several are typed via `Project` / `Article` / `TimelineItem` interfaces in the same file):
+- `personal` — name, title, email, location, degree, bio paragraphs, github/linkedin URLs
+- `typedRoles` — strings cycled by the hero typing animation
+- `socialLinks` — GitHub / LinkedIn / X (Twitter) / Medium; each entry carries its SVG icon as an inline string
+- `certifications`, `projects`, `articles` — list data for their sections
+- `experience` — timeline items (`type: 'job' | 'education' | 'publication'`)
 
 ## Design System
 
-- **Always dark** — `--color-bg: #0a0a0f`, `--color-accent: #60a5fa`
-- **Fonts** — Inter (body) + JetBrains Mono (labels, counters)
-- **Animations** — `IntersectionObserver` + `.fade-up` CSS class; counter animation via `requestAnimationFrame`
-- **No external libraries** — all interactivity is custom vanilla JS inside `.astro` files
+- **Dual theme** — dark (default) and light, switched via the `data-theme` attribute on `<html>`. Toggle button lives in `Nav` and persists to `localStorage`. All colors flow through CSS variables (`--color-bg`, `--color-accent`, etc.) defined in `global.css`; never hardcode hex values in components.
+- **Fonts** — Inter (body) + JetBrains Mono (labels, mono accents), loaded via Google Fonts `@import` at the top of `global.css`
+- **Animations** — `IntersectionObserver` + `.fade-up` (with optional `.delay-*` stagger classes)
+- **No external runtime libraries** — all interactivity is custom vanilla JS inside `<script>` blocks in `.astro` files
 
 ## Deployment
 

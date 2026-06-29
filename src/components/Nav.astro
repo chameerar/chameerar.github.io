@@ -1,6 +1,4 @@
 ---
-import { personal } from '../data/content';
-
 const navLinks = [
   { label: 'Home', href: '#hero' },
   { label: 'About', href: '#about' },
@@ -132,9 +130,9 @@ const navLinks = [
           navLinks.forEach((link) => {
             const href = link.getAttribute('href')?.slice(1);
             if (href === id) {
-              link.classList.add('text-[var(--color-accent)]', '!text-[var(--color-accent)]');
+              link.classList.add('!text-[var(--color-accent)]');
             } else {
-              link.classList.remove('text-[var(--color-accent)]', '!text-[var(--color-accent)]');
+              link.classList.remove('!text-[var(--color-accent)]');
             }
           });
         }
