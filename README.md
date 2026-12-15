@@ -24,10 +24,10 @@ All personal content lives in a single file: **`src/data/content.ts`**
 
 Edit that file to update:
 - Bio, location, contact details
-- Typed hero roles
+- Hero tagline
 - Social links
-- GitHub projects
-- Medium articles
+- GitHub projects and open source contributions
+- Selected Medium articles
 - Work experience and education timeline
 
 ## Deployment

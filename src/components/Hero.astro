@@ -1,5 +1,4 @@
 ---
-import TypedText from './TypedText.astro';
 import SocialLinks from './SocialLinks.astro';
 import { personal } from '../data/content';
 ---
@@ -31,11 +30,10 @@ import { personal } from '../data/content';
       <span class="gradient-text">{personal.name}</span>
     </h1>
 
-    <!-- Typed role -->
-    <div class="fade-up delay-200 text-xl sm:text-2xl font-light text-[var(--color-text-muted)] mb-8 h-8 flex items-center justify-center gap-2">
-      <span>A</span>
-      <TypedText />
-      <span class="w-0.5 h-6 bg-[var(--color-accent)] animate-pulse inline-block"></span>
+    <!-- Role + tagline -->
+    <div class="fade-up delay-200 mb-10">
+      <p class="text-xl sm:text-2xl text-[var(--color-accent)] mb-3">{personal.title}</p>
+      <p class="text-base sm:text-lg text-[var(--color-text-muted)]">{personal.tagline}</p>
     </div>
 
     <!-- CTA buttons -->
