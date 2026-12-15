@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chameerar.github.io/sitemap.xml

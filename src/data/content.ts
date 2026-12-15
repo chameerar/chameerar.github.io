@@ -1,24 +1,19 @@
 export const personal = {
   name: 'Chameera Rupasinghe',
-  title: 'Senior Backend Engineer',
+  title: 'Senior Software Engineer',
+  tagline: 'I build cloud platforms and SaaS backends with Go and Kubernetes.',
   email: 'chameerarupasinghe@gmail.com',
   location: 'Colombo, Sri Lanka',
-  degree: 'B.Sc. (Hons) in Computer Science and Engineering',
+  degree: 'BSc (Hons) in Computer Science and Engineering',
   bio: [
-    "I'm a Senior Backend Engineer with 6+ years building distributed systems and cloud-native microservices. I started with Java and still reach for it when the problem calls for it, but for the past 4 years Go has been my primary language. I design production services end-to-end from database schema and API contracts to Kubernetes deployment, CI/CD pipelines, and on-call support.",
-    'At WSO2, I architect event-driven integrations across billing, subscription, and marketplace platforms using AWS SQS/SNS and CloudEvents. I care deeply about reliability, idempotency, observability, and keeping systems operationally sound. The kind of engineering that holds up at 3am.',
+    "I'm a Senior Software Engineer with more than 6 years of experience building backend services and cloud platforms. I started out in Java, and Go has been my main language since 2023.",
+    "At Choreo Labs (formerly WSO2), I'm a founding member of the team behind Choreo Cloud, a multi-tenant platform for SaaS products. I co-designed its deployment model with Flux CD and help keep it running in production. I also designed and built a subscription billing system and an AWS Marketplace integration.",
+    'Outside work, I maintain Konfuse, a kubectl plugin for managing kubeconfig files, and write about Go and Kubernetes. I have also taught programming fundamentals to university students.',
   ],
   github: 'https://github.com/chameerar',
   linkedin: 'https://www.linkedin.com/in/chameerarupasinghe/',
+  cv: '/Chameera_Rupasinghe_CV.pdf',
 } as const;
-
-export const typedRoles = [
-  'Senior Backend Engineer',
-  'Go Developer',
-  'Distributed Systems Engineer',
-  'Cloud-Native Builder',
-  'Tech Blogger',
-] as const;
 
 export const socialLinks = [
   {
@@ -43,14 +38,6 @@ export const socialLinks = [
   },
 ] as const;
 
-export const certifications = [
-  { name: 'Programming with JavaScript', issuer: 'Meta' },
-  { name: 'Introduction to Git and GitHub', issuer: 'Google' },
-  { name: 'Troubleshooting and Debugging Techniques', issuer: 'Google' },
-  { name: 'Introduction to Front-End Development', issuer: 'Meta' },
-  { name: 'AWS Fundamentals: Going Cloud-Native', issuer: 'AWS' },
-] as const;
-
 export interface Project {
   name: string;
   description: string;
@@ -61,48 +48,63 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    name: 'konfuse',
+    description: 'A CLI and kubectl plugin that merges any kubeconfig into your existing one with a single command. It renames contexts, clusters and users on import, and backs up the original first. Available through Krew.',
+    language: 'Go',
+    url: 'https://github.com/chameerar/konfuse',
+    stars: 5,
+  },
+  {
+    name: 'focus-widget',
+    description: 'A small countdown timer that sits on your desktop, inspired by physical time-cube timers. Runs on macOS, Windows and Linux, works offline and collects no data.',
+    language: 'Go',
+    url: 'https://github.com/chameerar/focus-widget',
+    stars: 4,
+  },
+  {
     name: 'agent-x',
-    description: 'A command-line and web AI agent built from scratch in Go against a local LLM via Ollama — no framework, just a hand-written agent loop, tool calls, and OpenTelemetry tracing. A first-principles look at what an agent actually is.',
+    description: 'A command-line and web AI agent built from scratch in Go against a local LLM via Ollama. No framework, just a hand-written agent loop, tool calls and OpenTelemetry tracing.',
     language: 'Go',
     url: 'https://github.com/chameerar/agent-x',
   },
   {
-    name: 'konfuse',
-    description: 'A CLI that merges any kubeconfig into your existing ~/.kube/config in one command, renaming contexts and clusters on import and backing up the original. Built for juggling multiple clusters without losing your config.',
-    language: 'Go',
-    url: 'https://github.com/chameerar/konfuse',
-    stars: 2,
-  },
-  {
-    name: 'asb-amqp-pubsub',
-    description: 'A demo of a publisher-subscriber implementation over Azure Service Bus using AMQP and the go-amqp library. Shows how to avoid cloud lock-in by talking to Service Bus through the open AMQP protocol.',
-    language: 'Go',
-    url: 'https://github.com/chameerar/asb-amqp-pubsub',
-  },
-  {
-    name: 'go-scheduler-trace-program',
-    description: 'A multi-threaded Go program to observe and analyze Go\'s scheduler behavior using GODEBUG=schedtrace. Useful for understanding goroutine scheduling internals.',
-    language: 'Go',
-    url: 'https://github.com/chameerar/go-scheduler-trace-program',
+    name: 'snapseek',
+    description: 'Find your photos by describing them, such as "pizza with drinks". It uses a CLIP model and runs entirely on your own machine, so no photos are uploaded.',
+    language: 'Python',
+    url: 'https://github.com/chameerar/snapseek',
     stars: 1,
   },
+];
+
+export interface Contribution {
+  project: string;
+  title: string;
+  description: string;
+  date: string;
+  url: string;
+}
+
+export const contributions: Contribution[] = [
   {
-    name: 'go-jwt-logger',
-    description: 'A Go service that receives GET requests with JWT authentication headers and logs the decoded payload. Handy for debugging auth flows during development.',
-    language: 'Go',
-    url: 'https://github.com/chameerar/go-jwt-logger',
+    project: 'openchoreo/openchoreo',
+    title: 'Fixed authorization for newly created data planes',
+    description: 'Data planes created after an agent had connected were never authorized, because one verification path skipped intermediate certificates. I traced the root cause and fixed it.',
+    date: 'Aug 2026',
+    url: 'https://github.com/openchoreo/openchoreo/pull/4417',
   },
   {
-    name: 'postgresql-time-logger',
-    description: 'A Go utility that measures and logs execution time for PostgreSQL queries. Useful for query performance profiling during development.',
-    language: 'Go',
-    url: 'https://github.com/chameerar/postgresql-time-logger',
+    project: 'kubernetes-sigs/krew-index',
+    title: 'Added Konfuse to the kubectl plugin index',
+    description: 'Konfuse was accepted into Krew, so anyone can install it with kubectl krew install konfuse.',
+    date: 'Jul 2026',
+    url: 'https://github.com/kubernetes-sigs/krew-index/pull/6086',
   },
   {
-    name: 'go-soap-client',
-    description: 'A Go client library for consuming SOAP web services, bridging the gap between modern Go services and legacy XML-based APIs.',
-    language: 'Go',
-    url: 'https://github.com/chameerar/go-soap-client',
+    project: 'wso2/agent-manager',
+    title: 'Fixed stale gateway connections after a reconnect',
+    description: 'When a gateway reconnected, its old WebSocket connection could linger. The fix removes the stale connection.',
+    date: 'May 2026',
+    url: 'https://github.com/wso2/agent-manager/pull/897',
   },
 ];
 
@@ -114,18 +116,13 @@ export interface Article {
   tags?: string[];
 }
 
+// Selected articles only; the section links to Medium for the full list.
 export const articles: Article[] = [
   {
-    title: 'Does Your System Deserve OpenChoreo?',
-    url: 'https://chameerar.medium.com/does-your-system-deserve-openchoreo-1862796f38ea',
-    date: 'Apr 27, 2026',
-    tags: ['OpenChoreo', 'Platform Engineering', 'Kubernetes'],
-  },
-  {
-    title: 'Merging Kubeconfig Files Without Losing Your Sanity',
-    url: 'https://chameerar.medium.com/merging-kubeconfig-files-without-losing-your-sanity-5fb9a30ec938',
-    date: 'Apr 4, 2026',
-    tags: ['Kubernetes', 'Go', 'CLI'],
+    title: 'Peeking Under the Hood: How Go Schedules Your Goroutines with GMP',
+    url: 'https://chameerar.medium.com/peeking-under-the-hood-how-go-schedules-your-goroutines-with-gmp-37929d7f878c',
+    date: 'Jan 18, 2026',
+    tags: ['Go', 'Concurrency', 'Scheduler'],
   },
   {
     title: "What's So Great About Green Tea?",
@@ -134,67 +131,26 @@ export const articles: Article[] = [
     tags: ['Go', 'GC', 'Internals'],
   },
   {
-    title: 'The Build vs Buy Gap Is Thinning',
-    url: 'https://chameerar.medium.com/the-build-vs-buy-gap-is-thinning-43885bc5f1db',
-    date: 'Feb 22, 2026',
-    tags: ['Engineering', 'AI', 'Productivity'],
+    title: 'Does Your System Deserve OpenChoreo?',
+    url: 'https://chameerar.medium.com/does-your-system-deserve-openchoreo-1862796f38ea',
+    date: 'Apr 27, 2026',
+    tags: ['OpenChoreo', 'Platform Engineering', 'Kubernetes'],
   },
   {
-    title: 'Consuming a SOAP Web Services in Go: Part 2',
-    url: 'https://chameerar.medium.com/consuming-a-soap-web-services-in-go-part-2-0435b40a2e54',
-    date: 'Feb 15, 2026',
-    tags: ['Go', 'SOAP', 'Integration'],
-  },
-  {
-    title: 'Consuming SOAP Web Services in Go: Part 1',
-    url: 'https://chameerar.medium.com/consuming-soap-web-services-in-go-part-1-fe8817adea74',
-    date: 'Feb 8, 2026',
-    tags: ['Go', 'SOAP', 'Integration'],
-  },
-  {
-    title: 'CodeBreach: The Two Missing Regex Characters That Nearly Broke the AWS Supply Chain',
-    url: 'https://chameerar.medium.com/codebreach-the-two-missing-regex-characters-that-nearly-broke-the-aws-supply-chain-7ea27036f236',
-    date: 'Jan 24, 2026',
-    tags: ['Security', 'AWS', 'Supply Chain'],
-  },
-  {
-    title: 'Peeking Under the Hood: How Go Schedules Your Goroutines with GMP',
-    url: 'https://chameerar.medium.com/peeking-under-the-hood-how-go-schedules-your-goroutines-with-gmp-37929d7f878c',
-    date: 'Jan 18, 2026',
-    tags: ['Go', 'Concurrency', 'Scheduler'],
-  },
-  {
-    title: 'Shai-Hulud 2.0: A Deep Dive into the Modern Supply Chain Attack',
-    url: 'https://systemweakness.com/shai-hulud-2-0-a-deep-dive-into-the-modern-supply-chain-attack-6ce86487ffa0',
-    date: 'Dec 4, 2025',
-    tags: ['Security', 'Supply Chain', 'Cloud'],
-  },
-  {
-    title: 'A Simple PostgreSQL Time Logger',
-    url: 'https://chameerar.medium.com/a-simple-postgresql-time-logger-c19e62f2bdde',
-    date: 'Nov 9, 2025',
-    tags: ['Go', 'PostgreSQL', 'Performance'],
-  },
-  {
-    title: 'Correct Way to FTP from Containerized Environments to Mainframes Using Java',
-    url: 'https://chameerar.medium.com/correct-way-to-ftp-from-containerized-environments-to-to-mainframes-using-java-094ae47c3901',
-    date: 'Sep 27, 2025',
-    tags: ['Java', 'Containers', 'FTP'],
-  },
-  {
-    title: 'Avoid Cloud Lock-In: Use AMQP with Go to Talk to Azure Service Bus',
-    url: 'https://chameerar.medium.com/from-zero-to-pub-sub-go-amqp-azure-service-bus-0f761d3f02d5',
-    date: 'Jun 1, 2025',
-    tags: ['Go', 'Azure', 'AMQP'],
+    title: "I Couldn't Find a Photo of a Smoothie, So I Built a Search Engine for My Photos",
+    url: 'https://chameerar.medium.com/i-couldnt-find-a-photo-of-a-smoothie-so-i-built-a-search-engine-for-my-photos-b7549091253d',
+    date: 'Jul 29, 2026',
+    tags: ['AI', 'CLIP', 'Python'],
   },
 ];
 
 export interface TimelineItem {
-  type: 'job' | 'education' | 'publication';
+  type: 'job' | 'teaching' | 'education' | 'publication';
   period: string;
   title: string;
   organization: string;
-  description: string;
+  description?: string;
+  highlights?: string[];
   tags?: string[];
   url?: string;
 }
@@ -202,20 +158,39 @@ export interface TimelineItem {
 export const experience: TimelineItem[] = [
   {
     type: 'job',
-    period: '2022 – Present',
+    period: 'Feb 2022 – Present',
     title: 'Senior Software Engineer',
-    organization: 'WSO2',
-    description:
-      'Contributed across multiple teams building backend and cloud platform capabilities spanning API management, integration, billing, customer migrations, and deployment infrastructure. Started in the API Manager team, then joined Choreo working on cloud-native integration and deployment. Supported WSO2\'s first MuleSoft displacement project, helping migrate MuleSoft-based integrations to WSO2 Micro Integrator and earning a Corporate Award 2024. Worked on AWS Marketplace onboarding and billing engineering, and currently building an OpenChoreo-powered deployment platform for WSO2 cloud offerings.',
-    tags: ['Go', 'Java', 'Kubernetes', 'AWS', 'Choreo', 'OpenChoreo'],
+    organization: 'Choreo Labs (formerly WSO2)',
+    highlights: [
+      'Founding member of the team behind Choreo Cloud, a multi-tenant platform for SaaS products.',
+      'Co-designed and developed its GitOps deployment model with Flux CD on Kubernetes.',
+      "Designed and developed a new billing system for the Choreo platform's SaaS offerings and integrated an external billing engine.",
+      'Built the AWS Marketplace integration and product listing for the Choreo platform.',
+      'Take part in on-call and resolve production incidents.',
+      "Supported WSO2's first MuleSoft displacement project, helping migrate integrations to WSO2 Micro Integrator and earning a Corporate Award in 2024.",
+    ],
+    tags: ['Go', 'Java', 'Kubernetes', 'Flux CD', 'AWS', 'OpenChoreo'],
+  },
+  {
+    type: 'teaching',
+    period: 'Jun 2025 – Feb 2026',
+    title: 'Visiting Lecturer and Instructor (part-time)',
+    organization: 'Ocean University of Sri Lanka and University of Moratuwa',
+    highlights: [
+      'Taught programming fundamentals and practical problem solving as a Visiting Lecturer at the Ocean University of Sri Lanka.',
+      'Visiting Instructor at the University of Moratuwa from July to November 2025.',
+    ],
   },
   {
     type: 'job',
-    period: '2020 – 2022',
+    period: 'Feb 2020 – Feb 2022',
     title: 'Software Engineer',
     organization: 'Codegen International',
-    description:
-      'Worked on backend development for the TravelBox travel platform using Java and Spring, with Maven for build and dependency management in a Kubernetes-based environment. Wrote and improved unit tests with JUnit and Mockito to strengthen code quality and coverage. Contributed to bug fixing, maintenance, and continuous improvements across backend services.',
+    highlights: [
+      'Developed Java backend services and REST APIs for TravelBox, a large travel platform.',
+      'Helped split monolithic applications into microservices.',
+      'Wrote and improved unit tests with JUnit and Mockito.',
+    ],
     tags: ['Java', 'Spring', 'Maven', 'Kubernetes', 'JUnit', 'Mockito'],
   },
   {
@@ -224,17 +199,16 @@ export const experience: TimelineItem[] = [
     title: 'MSChain: Blockchain-based Decentralized Certificate Transparency for Microservices',
     organization: 'MERCon 2020, IEEE',
     description:
-      'Best Paper Award in the Software Engineering Track at MERCon 2020. Proposed a blockchain-based decentralized certificate transparency mechanism for securing microservices communication.',
-    tags: ['Blockchain', 'Microservices', 'Security', 'Best Paper Award'],
+      'Best Paper Award in the Software Engineering Track. Proposed a blockchain-based decentralized certificate transparency mechanism for securing microservices communication.',
+    tags: ['Blockchain', 'Microservices', 'Security'],
     url: 'https://doi.org/10.1109/MERCon50084.2020.9185320',
   },
   {
     type: 'education',
-    period: '2016 – 2020',
-    title: 'B.Sc. (Hons) in Computer Science and Engineering',
+    period: '2015 – 2020',
+    title: 'BSc (Hons) in Computer Science and Engineering',
     organization: 'University of Moratuwa',
     description:
       "Second Class Upper Division. Dean's List in Semesters 3 and 8. Spirit of Service Award from the Rotaract Club of University of Moratuwa.",
-    tags: ['Second Class Upper Division', "Dean's List"],
   },
 ];
